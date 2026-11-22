@@ -1,6 +1,11 @@
+import AppNavbar from "@/components/AppNavbar";
+
 function ProdottiPage() {
     return (
-        <p>I nostri Prodotti</p>
+        <>
+            <AppNavbar />
+            <p>I nostri Prodotti</p>
+        </>
     )
 }
 
