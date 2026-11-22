@@ -1,7 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router";
-import HomePage from "./Pages/HomePage";
-import AboutPage from "./Pages/AboutPage";
-import ProdottiPage from "./Pages/ProdottiPage";
+import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import ProdottiPage from "./pages/ProdottiPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 
 
@@ -21,6 +22,7 @@ function App() {
         <Route path="/" Component={HomePage} />
         <Route path="/about" Component={AboutPage} />
         <Route path="/prodotti" Component={ProdottiPage} />
+        <Route path="*" Component={NotFoundPage} />
       </Routes>
     </BrowserRouter>
   );
