@@ -1,10 +1,60 @@
 import AppNavbar from "@/components/AppNavbar";
+import Card from "@/components/Card";
+import { useEffect, useState } from "react";
 
 function ProdottiPage() {
+
+    /* A questo punto, nella pagina dei prodotti possiamo recuperare un array di prodotti da: fakestoreapi.com/products.
+  Salviamoli in uno state che verrà iterato in pagina, mostrando varie card.
+  Mostriamo almeno "title", "price" e "image". */
+
+    const [prodotti, setProdotti] = useState([]);
+
+    useEffect(loadProducts, []); //recupero i prodotti dall'API all'avvio della pagina.
+
+    function loadProducts() {
+
+        const url = 'https://fakestoreapi.com/products';
+
+        fetch(url)
+            .then(response => {
+                if (!response.ok) { throw new Error("Chiamata non ok"); }
+                return response.json();
+            })
+            .then(data => {
+                console.log(data);
+                setProdotti(data);
+            })
+            .catch(error => {
+                console.error("qualcosa è andato storto");
+            });
+    }
+
     return (
         <>
             <AppNavbar />
-            <p>I nostri Prodotti</p>
+            <main className="main">
+                <div className="container">
+
+                    <h1 className="section-title">I Nostri Prodotti</h1>
+
+                    <div className="cards-grid">
+                        {/* qui vanno le cards */}
+                        {prodotti.map(item =>
+                            <Card
+                                key={item.id}
+                                title={item.title}
+                                price={item.price}
+                                description={item.description}
+                                category={item.category}
+                                image={item.image}
+                            />
+                        )}
+
+                    </div>
+                </div>
+            </main>
+
         </>
     )
 }
