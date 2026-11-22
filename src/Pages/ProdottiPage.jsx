@@ -1,6 +1,7 @@
 import AppNavbar from "@/components/AppNavbar";
 import Card from "@/components/Card";
 import { useEffect, useState } from "react";
+import { Link } from 'react-router';
 
 function ProdottiPage() {
 
@@ -40,15 +41,17 @@ function ProdottiPage() {
 
                     <div className="cards-grid">
                         {/* qui vanno le cards */}
-                        {prodotti.map(item =>
-                            <Card
-                                key={item.id}
-                                title={item.title}
-                                price={item.price}
-                                description={item.description}
-                                category={item.category}
-                                image={item.image}
-                            />
+                        {prodotti.map((item, index) =>
+                            <Link key={index} to={`/prodotti/${item.id}`}>
+                                <Card
+                                    key={item.id}
+                                    title={item.title}
+                                    price={item.price}
+                                    description={item.description}
+                                    category={item.category}
+                                    image={item.image}
+                                />
+                            </Link>
                         )}
 
                     </div>
