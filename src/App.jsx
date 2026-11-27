@@ -4,28 +4,28 @@ import AboutPage from "./pages/AboutPage";
 import ProdottiPage from "./pages/ProdottiPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ProdottiDetailPage from "./pages/ProdottiDetailPage";
+import LowPriceContext from "./context/LowPriceContext";
 
 
 
 function App() {
 
-  /* Ora che abbiamo un catalogo, il nostro ecommerce è praticamente pronto!
-Possiamo prevedere una pagina per ogni prodotto usando le rotte parametriche.
+  const datiDaCondividere = {
+    lowPrice: true,
+  }
 
-Ogni prodotto sarà cliccabile (con <Link>) e rimanderà a /prodotti/id
-Creiamo l'apposita rotta, in modo che legga l'id.
-Creiamo l'apposita pagina, che recupera l'id e lo usa per effettuare una chiamata a: fakestoreapi.com/products/id
-Infine fermiamoci pure ad ammirare il frutto di tanto lavoro  */
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" Component={HomePage} />
-        <Route path="/about" Component={AboutPage} />
-        <Route path="/prodotti" Component={ProdottiPage} />
-        <Route path="/prodotti/:id" Component={ProdottiDetailPage} />
-        <Route path="*" Component={NotFoundPage} />
-      </Routes>
-    </BrowserRouter>
+    <LowPriceContext.Provider value={datiDaCondividere}>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" Component={HomePage} />
+          <Route path="/about" Component={AboutPage} />
+          <Route path="/prodotti" Component={ProdottiPage} />
+          <Route path="/prodotti/:id" Component={ProdottiDetailPage} />
+          <Route path="*" Component={NotFoundPage} />
+        </Routes>
+      </BrowserRouter>
+    </LowPriceContext.Provider>
   );
 }
 

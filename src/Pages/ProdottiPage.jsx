@@ -2,8 +2,11 @@ import AppNavbar from "@/components/AppNavbar";
 import Card from "@/components/Card";
 import { useEffect, useState } from "react";
 import { Link } from 'react-router';
+import { useContext } from "react";
+import LowPriceContext from "@/context/LowPriceContext";
 
 function ProdottiPage() {
+    const datiGlobali = useContext(LowPriceContext);
 
     /* A questo punto, nella pagina dei prodotti possiamo recuperare un array di prodotti da: fakestoreapi.com/products.
   Salviamoli in uno state che verrà iterato in pagina, mostrando varie card.
@@ -23,12 +26,21 @@ function ProdottiPage() {
                 return response.json();
             })
             .then(data => {
-                console.log(data);
                 setProdotti(data);
             })
             .catch(error => {
                 console.error("qualcosa è andato storto");
             });
+    }
+
+    function onLowPrice() {
+        const arrayFiltrato = prodotti.filter(item => item.price <= 30);
+
+        if (datiGlobali.lowPrice === true) {
+            setProdotti(arrayFiltrato);
+        } else {
+            console.log("nessun low price da mostrare");
+        }
     }
 
     return (
@@ -38,6 +50,7 @@ function ProdottiPage() {
                 <div className="container">
 
                     <h1 className="section-title">I Nostri Prodotti</h1>
+                    <button onClick={onLowPrice}>Filtra</button>
 
                     <div className="cards-grid">
                         {/* qui vanno le cards */}
