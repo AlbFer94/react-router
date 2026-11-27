@@ -5,13 +5,17 @@ import ProdottiPage from "./pages/ProdottiPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ProdottiDetailPage from "./pages/ProdottiDetailPage";
 import LowPriceContext from "./context/LowPriceContext";
+import { useState } from "react";
 
 
 
 function App() {
 
+  const [lowPrice, setLowPrice] = useState(true);
+
   const datiDaCondividere = {
-    lowPrice: true,
+    lowPrice,
+    setLowPrice,
   }
 
   return (

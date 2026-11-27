@@ -36,11 +36,13 @@ function ProdottiPage() {
     function onLowPrice() {
         const arrayFiltrato = prodotti.filter(item => item.price <= 30);
 
-        if (datiGlobali.lowPrice === true) {
-            setProdotti(arrayFiltrato);
-        } else {
-            console.log("nessun low price da mostrare");
-        }
+        datiGlobali.setLowPrice(true);
+        setProdotti(arrayFiltrato);
+    }
+
+    function resettaFiltri() {
+        datiGlobali.setLowPrice(false);
+        loadProducts();
     }
 
     return (
@@ -51,6 +53,7 @@ function ProdottiPage() {
 
                     <h1 className="section-title">I Nostri Prodotti</h1>
                     <button onClick={onLowPrice}>Filtra</button>
+                    <button onClick={resettaFiltri}>Resetta Filtri</button>
 
                     <div className="cards-grid">
                         {/* qui vanno le cards */}
